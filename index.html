@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김지온 | 싱그러운 교육 콘텐츠 디자이너 & 교사 포트폴리오</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Gowun Dodum & Nanum Pen Script (for handwriting notes) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Inter:wght@300;400;500;600;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Gowun Dodum', 'Inter', 'sans-serif'],
+                        hand: ['Nanum Pen Script', 'cursive', 'sans-serif'],
+                    },
+                    colors: {
+                        fresh: {
+                            bg: '#F2FAF4',       // Milky Mint Soda Green
+                            card: '#FFFFFF',     // Pure white cards
+                            dark: '#162F22',     // Forest Dark Green
+                            primary: '#10B981',  // Energetic Mint Green
+                            lime: '#84CC16',     // Lemon Zesty Lime Yellow
+                            peach: '#FF8A7A',    // Sweet Orange-Peach Pink
+                            sky: '#22D3EE',      // Soda Sky Blue
+                            lemon: '#FACC15',    // Lemon Yellow
+                            glass: 'rgba(255, 255, 255, 0.75)',
+                        }
+                    },
+                    boxShadow: {
+                        'soft-neon': '0 8px 30px rgba(16, 185, 129, 0.15)',
+                        'peach-neon': '0 8px 30px rgba(255, 138, 122, 0.2)',
+                        'lemon-neon': '0 8px 30px rgba(250, 204, 21, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Scrollbar with Mint Theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F2FAF4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A7F3D0;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10B981;
+        }
+        
+        /* Floating animations for lively feel */
+        @keyframes bounce-gentle {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        .bounce-gentle {
+            animation: bounce-gentle 4s infinite ease-in-out;
+        }
+
+        @keyframes wobble-slow {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        .wobble-slow {
+            animation: wobble-slow 5s infinite ease-in-out;
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); opacity: 0.95; }
+            50% { transform: scale(1.04); opacity: 1; }
+        }
+        .pulse-soft {
+            animation: pulse-soft 3s infinite ease-in-out;
+        }
+
+        .glass-blur {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* Post-it custom notes dynamic styling with realistic tape shadows */
+        .postit-yellow {
+            background: #FEF9C3;
+            transform: rotate(-1.5deg);
+        }
+        .postit-pink {
+            background: #FCE7F3;
+            transform: rotate(1.8deg);
+        }
+        .postit-mint {
+            background: #D1FAE5;
+            transform: rotate(-2deg);
+        }
+        .postit-sky {
+            background: #E0F2FE;
+            transform: rotate(1.2deg);
+        }
+
+        /* Interactive Sticker CSS */
+        .spawned-sticker {
+            position: absolute;
+            pointer-events: none;
+            z-index: 100;
+            animation: pop-fade 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            transform-origin: center;
+        }
+
+        @keyframes pop-fade {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(-30deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translate(-50%, -80%) scale(1.1) rotate(15deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-fresh-bg text-fresh-dark font-sans min-h-screen flex flex-col selection:bg-fresh-primary selection:text-white overflow-x-hidden relative" onclick="spawnStickerEffect(event)">
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/75 backdrop-blur-md border-b border-emerald-100/75 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-fresh-primary via-emerald-400 to-fresh-lime flex items-center justify-center font-extrabold text-white text-lg shadow-soft-neon bounce-gentle">
+                    🍃
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-sm tracking-wide text-emerald-950">지온쌤의_아이디어_교실.class</span>
+                    <span class="text-[10px] text-emerald-600 font-bold tracking-tight">20th-century Energy, 21st-century Education ✨</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8 text-xs font-semibold text-emerald-950">
+                <a href="#hero" class="hover:text-fresh-primary transition-all flex items-center gap-1">🎈 홈</a>
+                <a href="#profile-section" class="hover:text-fresh-primary transition-all flex items-center gap-1">🌱 지온 쌤 유리보드</a>
+                <a href="#skills" class="hover:text-fresh-primary transition-all flex items-center gap-1">⚡ 핵심 역량</a>
+                <a href="#projects" class="hover:text-fresh-primary transition-all flex items-center gap-1">🎨 싱그러운 교안</a>
+                <a href="#interactive-quiz" class="hover:text-fresh-primary transition-all flex items-center gap-1">🎲 케미 퀴즈</a>
+                <a href="#guestbook" class="hover:text-fresh-primary transition-all flex items-center gap-1">💌 포스트잇 방명록</a>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <button onclick="scrollToSection('guestbook')" class="px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-fresh-primary to-emerald-600 rounded-full hover:shadow-lg hover:shadow-emerald-400/30 transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-1">
+                    <i class="fa-solid fa-cookie-bite animate-spin text-[10px]" style="animation-duration: 4s"></i> 스티커 도장 쾅!
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Custom Toast Container -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 pointer-events-none flex flex-col gap-2 max-w-sm w-full"></div>
+
+    <section id="hero" class="relative pt-32 pb-20 md:py-36 flex flex-col justify-center items-center overflow-hidden min-h-[92vh] bg-gradient-to-b from-emerald-50/60 via-lime-50/40 to-fresh-bg">
+        <!-- Interactive Fresh Bubble & Lemon Leaf Canvas Background -->
+        <canvas id="hero-canvas" class="absolute inset-0 z-0 pointer-events-none"></canvas>
+        
+        <!-- Background Decorative Floating Stickers -->
+        <div class="absolute top-24 left-10 md:left-20 w-16 h-16 opacity-30 bounce-gentle pointer-events-none">
+            <svg viewBox="0 0 100 100" class="w-full h-full fill-fresh-peach">
+                <path d="M50 15 C35 35, 15 50, 50 85 C85 50, 65 35, 50 15 Z" />
+            </svg>
+        </div>
+        <div class="absolute bottom-20 right-10 md:right-24 w-12 h-12 opacity-30 wobble-slow pointer-events-none">
+            <svg viewBox="0 0 100 100" class="w-full h-full fill-fresh-lime">
+                <circle cx="50" cy="50" r="30" />
+                <path d="M50 10 L50 90 M10 50 L90 50" stroke="white" stroke-width="6" />
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Info Panel -->
+            <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                <!-- Super Juicy Animated Badge -->
+                <div class="inline-flex items-center space-x-2 bg-white/90 border-2 border-emerald-200/60 px-4 py-2 rounded-full text-xs text-emerald-800 shadow-soft-neon bounce-gentle">
+                    <span class="flex h-2.5 w-2.5 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    <span class="font-bold">✨ 통통 튀는 과즙 에너지로 배움을 디자인하는 20살 에듀 디자이너 </span>
+                </div>
+
+                <!-- Main Juicy Heading -->
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-emerald-950 leading-tight">
+                    딱딱한 공부는 안녕!<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-fresh-primary via-emerald-500 to-fresh-lime">상큼하고 상상력 넘치는 교안</span>을 그립니다. 🍋
+                </h1>
+
+                <p class="text-sm sm:text-base text-emerald-900/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-semibold">
+                    안녕하세요! 풋풋한 열정과 싱그러운 아이디어로 가득 찬 <br class="hidden sm:inline">
+                    20살의 비주얼 교육 디자이너 <span class="bg-fresh-lime/30 text-emerald-950 px-2.5 py-0.5 rounded-full font-black">김지온</span>입니다. 
+                    지루한 텍스트 위주 교재 대신, 직접 종이를 오리고 화면을 터치하며 온몸으로 흡수하는 환상의 입체 교구와 모험 같은 워크북을 설계합니다! 🌱
+                </p>
+
+                <!-- Responsive Buttons -->
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4 pt-4">
+                    <button onclick="scrollToSection('profile-section')" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-fresh-primary to-emerald-500 hover:from-emerald-500 hover:to-fresh-primary text-white font-extrabold rounded-2xl shadow-soft-neon hover:shadow-emerald-300/50 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <span>🌱 유리보드 구경하러 가기</span>
+                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                    </button>
+                    <button onclick="scrollToSection('interactive-quiz')" class="w-full sm:w-auto px-8 py-4 bg-white/95 border-2 border-emerald-100 hover:border-fresh-primary text-emerald-800 font-extrabold rounded-2xl shadow-sm transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <span>🎲 나와의 수업 케미 테스트</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Graphic Panel: Magical Cute Education Illustration (High Quality Inline SVG) -->
+            <div class="lg:col-span-5 flex justify-center items-center relative">
+                <!-- Aura Glow Background -->
+                <div class="absolute w-72 h-72 bg-gradient-to-tr from-fresh-lime/30 via-fresh-sky/20 to-fresh-peach/30 rounded-full blur-3xl opacity-75 pulse-soft"></div>
+                
+                <!-- Magical Education Illustrator SVG -->
+                <svg viewBox="0 0 500 500" class="w-full max-w-[420px] relative z-10 bounce-gentle">
+                    <!-- Base Open Giant Education Book -->
+                    <path d="M50 380 C 150 410, 250 370, 250 380 C 250 370, 350 410, 450 380 L 450 150 C 350 180, 250 140, 250 150 C 250 140, 150 180, 50 150 Z" fill="#ffffff" stroke="#10B981" stroke-width="8" stroke-linejoin="round" />
+                    <path d="M50 390 C 150 420, 250 380, 250 390 C 250 380, 350 420, 450 390" fill="none" stroke="#e2e8f0" stroke-width="6" />
+                    <!-- Colored Pages Sheets -->
+                    <path d="M 50 150 C 150 180, 250 140, 250 150" fill="none" stroke="#84CC16" stroke-width="4" />
+                    <path d="M 250 150 C 350 180, 450 140, 450 150" fill="none" stroke="#FF8A7A" stroke-width="4" />
+
+                    <!-- Centered Sprout of Creativity -->
+                    <g transform="translate(250, 150)">
+                        <!-- Trunk -->
+                        <path d="M 0 0 Q -20 -40, -10 -90 Q 20 -130, 5 -180" fill="none" stroke="#10B981" stroke-width="12" stroke-linecap="round" />
+                        <!-- Left Big Leaf -->
+                        <path d="M -10 -90 C -60 -90, -70 -50, -10 -90" fill="#34D399" stroke="#162F22" stroke-width="4" />
+                        <path d="M -10 -90 Q -40 -70, -10 -90" fill="none" stroke="#162F22" stroke-width="2" />
+                        <!-- Right Big Leaf -->
+                        <path d="M 0 -130 C 50 -140, 60 -100, 0 -130" fill="#A7F3D0" stroke="#162F22" stroke-width="4" />
+                        <!-- Cute Top Flower Sprout -->
+                        <circle cx="5" cy="-180" r="14" fill="#FF8A7A" stroke="#162F22" stroke-width="4" />
+                        <circle cx="-5" cy="-190" r="10" fill="#FACC15" />
+                        <circle cx="15" cy="-180" r="10" fill="#FACC15" />
+                        <circle cx="5" cy="-170" r="10" fill="#FACC15" />
+                        <circle cx="5" cy="-180" r="6" fill="#FFFFFF" />
+                    </g>
+
+                    <!-- Left Floating Element: Rocket Pencil -->
+                    <g transform="translate(100, 180) rotate(-25)">
+                        <rect x="0" y="0" width="25" height="70" rx="6" fill="#FACC15" stroke="#162F22" stroke-width="4" />
+                        <polygon points="12.5,-20 -2,0 27,0" fill="#FF8A7A" stroke="#162F22" stroke-width="4" />
+                        <rect x="5" y="55" width="15" height="15" fill="#162F22" />
+                        <!-- Windows -->
+                        <circle cx="12.5" cy="25" r="5" fill="#22D3EE" stroke="#162F22" stroke-width="2" />
+                        <!-- Exhaust Smoke -->
+                        <ellipse cx="12.5" cy="85" rx="10" ry="6" fill="#E2E8F0" />
+                    </g>
+
+                    <!-- Right Floating Element: Grad Cap & Star -->
+                    <g transform="translate(370, 210) rotate(15)">
+                        <polygon points="0,0 30,-15 60,0 30,15" fill="#22D3EE" stroke="#162F22" stroke-width="4" />
+                        <rect x="15" y="10" width="30" height="20" fill="#06B6D4" stroke="#162F22" stroke-width="4" />
+                        <path d="M 50 -3 L 55,20 L 45,25" fill="none" stroke="#FACC15" stroke-width="3" />
+                    </g>
+
+                    <!-- Decorative Doodles: Sparkles and Heart -->
+                    <path d="M 230 50 L 235 65 L 250 68 L 235 71 L 230 86 L 225 71 L 210 68 L 225 65 Z" fill="#FACC15" class="pulse-soft" />
+                    <path d="M 120 70 A 10,10 0 0,1 140,70 A 10,10 0 0,1 160,70 L 140,95 Z" fill="#FF8A7A" />
+                    <path d="M 330 90 A 8,8 0 0,1 346,90 A 8,8 0 0,1 362,90 L 346,110 Z" fill="#22D3EE" />
+
+                    <!-- Smiling Cloud on Top -->
+                    <g transform="translate(140, 60)">
+                        <path d="M 10 30 C 10 15, 30 10, 45 20 C 55 5, 80 5, 90 20 C 105 15, 120 25, 115 40 C 120 55, 100 65, 80 60 C 70 65, 40 65, 30 60 C 10 55, 5 45, 10 30 Z" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="4" />
+                        <!-- Cloud eyes -->
+                        <circle cx="45" cy="40" r="3" fill="#162F22" />
+                        <circle cx="75" cy="40" r="3" fill="#162F22" />
+                        <path d="M 54 46 Q 60 52, 66 46" fill="none" stroke="#162F22" stroke-width="3" stroke-linecap="round" />
+                    </g>
+                </svg>
+            </div>
+
+        </div>
+
+        <!-- Quick Education Stats Grid with fresh colors -->
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 mt-16">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-8 border-t-2 border-emerald-200/50">
+                <div class="text-center p-4 bg-white/60 rounded-3xl border border-emerald-100/50 hover:scale-105 transition-all">
+                    <div class="text-3xl sm:text-4xl font-black text-fresh-primary">20살</div>
+                    <div class="text-[11px] text-emerald-800 mt-1 font-bold">푸르른 성장 에너지 🌱</div>
+                </div>
+                <div class="text-center p-4 bg-white/60 rounded-3xl border border-emerald-100/50 hover:scale-105 transition-all">
+                    <div class="text-3xl sm:text-4xl font-black text-fresh-sky">50+</div>
+                    <div class="text-[11px] text-emerald-800 mt-1 font-bold">감성 비주얼 워크북 🎨</div>
+                </div>
+                <div class="text-center p-4 bg-white/60 rounded-3xl border border-emerald-100/50 hover:scale-105 transition-all">
+                    <div class="text-3xl sm:text-4xl font-black text-fresh-peach">100%</div>
+                    <div class="text-[11px] text-emerald-800 mt-1 font-bold">자기주도적 참여 설계 🎈</div>
+                </div>
+                <div class="text-center p-4 bg-white/60 rounded-3xl border border-emerald-100/50 hover:scale-105 transition-all">
+                    <div class="text-3xl sm:text-4xl font-black text-fresh-lime">3k+</div>
+                    <div class="text-[11px] text-emerald-800 mt-1 font-bold">행복한 아이들의 피드백 🍭</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile & Glass Drawing Board Section -->
+    <section id="profile-section" class="py-24 bg-white border-t border-b border-emerald-100/60 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-black text-fresh-primary uppercase bg-emerald-50 px-4 py-2 rounded-full">ABOUT ME</span>
+                <h2 class="text-3xl sm:text-4xl font-black mt-4 text-emerald-950">지온 쌤의 아이디어 놀이터 🎪</h2>
+                <p class="text-emerald-800/80 mt-3 text-sm font-semibold">동화 같은 프로필 카드와 트렌디한 스마트 유리보드를 자유롭게 구경하세요!</p>
+                
+                <!-- Tab Controls -->
+                <div class="flex justify-center mt-8">
+                    <div class="inline-flex p-1.5 bg-emerald-50 rounded-2xl border border-emerald-100">
+                        <button id="btn-visual-view" onclick="switchProfileView('visual')" class="flex items-center space-x-2 px-6 py-3 rounded-xl text-xs font-bold transition-all bg-fresh-primary text-white shadow-soft-neon">
+                            <span>🍓 프로필 일러스트 카드</span>
+                        </button>
+                        <button id="btn-board-view" onclick="switchProfileView('board')" class="flex items-center space-x-2 px-6 py-3 rounded-xl text-xs font-bold transition-all text-emerald-800 hover:text-fresh-primary">
+                            <span>🔮 스마트 유리 보드</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile View Containers -->
+            <div class="relative min-h-[480px]">
+                
+                <!-- 1. Visual Card View -->
+                <div id="view-visual" class="grid grid-cols-1 lg:grid-cols-12 gap-8 opacity-100 transition-opacity duration-300">
+                    <!-- Left: Profile Hand-drawn Frame & Core Details -->
+                    <div class="lg:col-span-5 bg-gradient-to-b from-white to-emerald-50/40 border-2 border-emerald-100 rounded-3xl p-6 flex flex-col items-center text-center shadow-sm relative">
+                        <!-- Tiny Lemon Clip on top -->
+                        <div class="absolute -top-3 w-10 h-10 bg-fresh-lemon text-emerald-950 flex items-center justify-center font-bold rounded-full shadow-md rotate-12 text-sm border-2 border-white">
+                            🍋
+                        </div>
+
+                        <div class="relative mb-6 mt-2">
+                            <!-- Cute Custom Handdrawn SVG Avatar Character Frame -->
+                            <div class="w-40 h-40 rounded-3xl bg-gradient-to-tr from-fresh-primary via-emerald-200 to-fresh-lime overflow-hidden shadow-md p-1 bounce-gentle">
+                                <svg viewBox="0 0 100 100" class="w-full h-full bg-emerald-50 rounded-2xl">
+                                    <!-- Cute Girl Character (Jion) -->
+                                    <circle cx="50" cy="46" r="22" fill="#FFE4E6" /> <!-- Face -->
+                                    <!-- Cute haircut -->
+                                    <path d="M 28 46 C 25 30, 40 20, 50 20 C 60 20, 75 30, 72 46 C 72 46, 75 38, 70 34 C 65 30, 55 30, 50 34 C 45 30, 35 30, 30 34 C 25 38, 28 46, 28 46 Z" fill="#451A03" />
+                                    <!-- Ponytail buns -->
+                                    <circle cx="28" cy="30" r="8" fill="#451A03" />
+                                    <circle cx="72" cy="30" r="8" fill="#451A03" />
+                                    <circle cx="28" cy="30" r="4" fill="#FF8A7A" /> <!-- Hair bands -->
+                                    <circle cx="72" cy="30" r="4" fill="#FF8A7A" />
+                                    <!-- Rosy Cheeks -->
+                                    <circle cx="40" cy="51" r="4" fill="#FF8A7A" opacity="0.6" />
+                                    <circle cx="60" cy="51" r="4" fill="#FF8A7A" opacity="0.6" />
+                                    <!-- Eyes -->
+                                    <ellipse cx="41" cy="45" rx="2" ry="3" fill="#162F22" />
+                                    <ellipse cx="59" cy="45" rx="2" ry="3" fill="#162F22" />
+                                    <!-- Happy mouth -->
+                                    <path d="M 46 51 Q 50 56, 54 51" fill="none" stroke="#162F22" stroke-width="2.5" stroke-linecap="round" />
+                                    <!-- Cute Dress -->
+                                    <path d="M 28 80 C 35 70, 45 64, 50 64 C 55 64, 65 70, 72 80 L 75 100 L 25 100 Z" fill="#10B981" />
+                                    <!-- Sprout Pin on Clothes -->
+                                    <path d="M 48 70 Q 42 66, 48 70 Q 54 66, 48 70" fill="none" stroke="#84CC16" stroke-width="3" />
+                                </svg>
+                            </div>
+                            <span class="absolute -bottom-2 -right-3 bg-fresh-peach text-white text-[10px] px-3 py-1.5 rounded-full border-2 border-white font-black shadow-md rotate-6">아이디어 공장 가동중 💡</span>
+                        </div>
+                        
+                        <h3 class="text-xl font-black text-emerald-950">김지온 (Jion Kim)</h3>
+                        <p class="text-xs font-bold text-fresh-primary mt-1.5">상큼 에너제틱 교육 콘텐츠 디자이너 & 교사</p>
+                        
+                        <!-- Contact Details -->
+                        <div class="w-full mt-6 py-4 border-t border-b border-emerald-100/60 text-left space-y-3.5 text-xs text-emerald-950 font-semibold">
+                            <div class="flex items-center justify-between">
+                                <span class="text-emerald-700/80">이메일 주소</span>
+                                <a href="mailto:jion.edu.design@gmail.com" class="hover:text-fresh-primary transition-colors text-emerald-900 font-bold underline">jion.edu.design@gmail.com</a>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-emerald-700/80">나이 및 소속</span>
+                                <span class="text-emerald-900 font-bold">스무 살 (20) & 새싹 아카이브 🌱</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-emerald-700/80">주요 예술 주 무기</span>
+                                <span class="text-fresh-peach font-bold">비주얼 교구 & 게이밍 워크북</span>
+                            </div>
+                        </div>
+
+                        <!-- Social Shortcuts -->
+                        <div class="flex space-x-3 mt-6">
+                            <a href="#" onclick="showCustomToast('선생님의 상큼한 교구 창작 블로그로 가볼까요? 🌱', 'success')" class="w-10 h-10 rounded-2xl bg-white border border-emerald-100 flex items-center justify-center text-emerald-700 hover:text-fresh-primary hover:border-fresh-primary transition-all shadow-sm hover:scale-110">
+                                <i class="fa-solid fa-cookie"></i>
+                            </a>
+                            <a href="#" onclick="showCustomToast('전체 무료 체험판 교안 배포용 구글 드라이브입니다 📂', 'success')" class="w-10 h-10 rounded-2xl bg-white border border-emerald-100 flex items-center justify-center text-emerald-700 hover:text-fresh-primary hover:border-fresh-primary transition-all shadow-sm hover:scale-110">
+                                <i class="fa-solid fa-folder-open"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Story & Philosophical Approach -->
+                    <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+                        <div class="bg-gradient-to-r from-emerald-50/30 via-lime-50/20 to-emerald-50/10 border-2 border-emerald-100 rounded-3xl p-6 sm:p-8 shadow-sm relative">
+                            <!-- Floating Leaf Doodle -->
+                            <div class="absolute -right-3 -top-4 w-12 h-12 rotate-12 opacity-80 pointer-events-none">
+                                <svg viewBox="0 0 100 100" class="fill-fresh-lime">
+                                    <path d="M 50 10 C 20 40, 40 80, 50 90 C 60 80, 80 40, 50 10 Z" />
+                                </svg>
+                            </div>
+
+                            <h4 class="text-lg font-black mb-4 text-emerald-950 flex items-center gap-2">
+                                <span class="text-2xl">🌱</span>
+                                <span>"20살의 눈높이로, 배움을 가장 달콤한 축제로 만들기!"</span>
+                            </h4>
+                            <p class="text-emerald-900/90 leading-relaxed mb-4 text-xs sm:text-sm font-bold">
+                                칠판 글씨와 지루한 프린트물로 빼곡한 전통 교실에서 아이들은 너무 쉽게 졸음에 빠져요! 
+                                저는 20살 특유의 상상력과 디지털 트렌디함을 듬뿍 담아, 어려운 삼국시대 이야기는 미니 RPG 보드게임 카드로, 기하학 공식은 알록달록 디자인 캔버스로 리빌딩합니다.
+                            </p>
+                            <p class="text-emerald-900/90 leading-relaxed text-xs sm:text-sm font-bold">
+                                학습자가 스스로 가위질을 하고, 태블릿 카메라로 QR 코드를 탐색하며 "앗, 너무 재밌어요!"라고 외칠 때가 저의 가장 행복한 가동시간입니다. 
+                                배움이 신나는 모험이 되는 그 특별한 교육 콘텐츠를 지온 쌤이 디자인합니다.
+                            </p>
+                        </div>
+
+                        <!-- Key Educational Values with colorful visual blocks -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="p-5 bg-gradient-to-b from-white to-emerald-50/30 border border-emerald-100 rounded-2xl hover:border-fresh-primary hover:shadow-soft-neon transition-all">
+                                <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-fresh-primary flex items-center justify-center mb-3">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+                                </div>
+                                <h5 class="font-black text-emerald-950 text-sm">스토리 놀이교재</h5>
+                                <p class="text-[11px] text-emerald-800/80 mt-1.5 leading-relaxed">공부가 곧 퀘스트! 롤플레잉 게임 테마로 몰입도를 최고치로 올립니다.</p>
+                            </div>
+
+                            <div class="p-5 bg-gradient-to-b from-white to-lime-50/30 border border-emerald-100 rounded-2xl hover:border-fresh-lime hover:shadow-soft-neon transition-all">
+                                <div class="w-10 h-10 rounded-2xl bg-lime-100 text-fresh-lime flex items-center justify-center mb-3">
+                                    <i class="fa-solid fa-child-reaching text-sm"></i>
+                                </div>
+                                <h5 class="font-black text-emerald-950 text-sm">학습자 공감 시선</h5>
+                                <p class="text-[11px] text-emerald-800/80 mt-1.5 leading-relaxed">20살의 유연한 시각으로 아이들이 진심으로 호기심을 느낄 장치를 찾습니다.</p>
+                            </div>
+
+                            <div class="p-5 bg-gradient-to-b from-white to-orange-50/30 border border-emerald-100 rounded-2xl hover:border-fresh-peach hover:shadow-peach-neon transition-all">
+                                <div class="w-10 h-10 rounded-2xl bg-orange-100 text-fresh-peach flex items-center justify-center mb-3">
+                                    <i class="fa-solid fa-gamepad text-sm"></i>
+                                </div>
+                                <h5 class="font-black text-emerald-950 text-sm">에듀테크 융합</h5>
+                                <p class="text-[11px] text-emerald-800/80 mt-1.5 leading-relaxed">모바일 터치 스크린과 지면을 기발하게 조합해 입체적인 수업을 만듭니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Interactive Glass Smart Board (Bright Light Theme) -->
+                <div id="view-board" class="hidden opacity-0 transition-opacity duration-300">
+                    <div class="max-w-4xl mx-auto bg-white/80 border-4 border-emerald-200 rounded-3xl shadow-soft-neon overflow-hidden glass-blur relative">
+                        <!-- Tiny visual stickers on the board -->
+                        <div class="absolute top-12 right-4 w-8 h-8 opacity-20 pointer-events-none">
+                            <svg viewBox="0 0 100 100" class="fill-fresh-primary"><path d="M50 0 L100 100 L0 100 Z"/></svg>
+                        </div>
+
+                        <!-- Top Accent bar of glass board -->
+                        <div class="bg-gradient-to-r from-emerald-100/80 to-lime-100/70 px-5 py-4 flex items-center justify-between border-b border-emerald-100">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3.5 h-3.5 rounded-full bg-fresh-peach inline-block shadow-sm"></span>
+                                <span class="w-3.5 h-3.5 rounded-full bg-fresh-lime inline-block shadow-sm"></span>
+                                <span class="w-3.5 h-3.5 rounded-full bg-fresh-sky inline-block shadow-sm"></span>
+                            </div>
+                            <span class="text-xs font-black text-emerald-950 tracking-wider">🔮 JION'S MINT-SODA GLASS BOARD (터치식 유리칠판)</span>
+                            <div class="w-12"></div>
+                        </div>
+                        
+                        <!-- Smart Board body -->
+                        <div class="p-6 sm:p-8 h-80 overflow-y-auto space-y-4 text-emerald-950" id="board-output">
+                            <div class="text-fresh-primary font-bold text-xs flex items-center gap-2">
+                                <span>🍭 스마트 아이디어 보드에 오신 것을 환영해요! 버튼을 클릭해 보세요.</span>
+                            </div>
+                            
+                            <div class="text-fresh-peach font-hand text-3xl leading-relaxed mt-4">
+                                "가장 맑고 생그러운 생각은 억지로 책을 들춰볼 때가 아니라, 가슴이 두근거리는 놀이를 주도할 때 펑- 하고 깨어납니다! 아래 색색의 과일마커 펜을 콕 클릭해 보세요!"
+                            </div>
+                        </div>
+
+                        <!-- Interactive Felt Marker Buttons -->
+                        <div class="px-5 py-5 bg-emerald-50/50 border-t border-emerald-100 flex flex-wrap gap-2.5 items-center">
+                            <span class="text-xs font-black text-emerald-900 uppercase mr-1"><i class="fa-solid fa-marker mr-1 text-fresh-primary"></i> 컬러 형광펜 필기:</span>
+                            <button onclick="writeOnBoard('philosophy')" class="px-4 py-2 bg-emerald-100 text-emerald-800 hover:bg-emerald-200 font-extrabold rounded-xl text-xs hover:scale-105 active:scale-95 transition-all shadow-sm">💚 나의 배움철학</button>
+                            <button onclick="writeOnBoard('materials')" class="px-4 py-2 bg-yellow-100 text-yellow-800 hover:bg-yellow-200 font-extrabold rounded-xl text-xs hover:scale-105 active:scale-95 transition-all shadow-sm">💛 교안 추천 리스트</button>
+                            <button onclick="writeOnBoard('method')" class="px-4 py-2 bg-red-100 text-red-800 hover:bg-red-200 font-extrabold rounded-xl text-xs hover:scale-105 active:scale-95 transition-all shadow-sm">🧡 톡톡 수업 꿀팁</button>
+                            <button onclick="writeOnBoard('welcome')" class="px-4 py-2 bg-blue-100 text-blue-800 hover:bg-blue-200 font-extrabold rounded-xl text-xs hover:scale-105 active:scale-95 transition-all shadow-sm">💙 방문 환영 메시지</button>
+                            <button onclick="writeOnBoard('clear')" class="px-3 py-2 bg-white text-emerald-800 border border-emerald-200 rounded-xl text-[10px] font-bold hover:bg-emerald-50 transition-all ml-auto"><i class="fa-solid fa-eraser"></i> 보드 지우개</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Educator Skills Section -->
+    <section id="skills" class="py-24 bg-gradient-to-b from-fresh-bg to-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-black tracking-wider text-fresh-primary bg-emerald-100/50 px-4 py-2 rounded-full">EXPERTISE</span>
+                <h2 class="text-3xl sm:text-4xl font-black mt-4 text-emerald-950">지온 쌤의 아이디어 가동 속도 ⚡</h2>
+                <p class="text-emerald-800/80 mt-3 text-sm font-semibold">학생들과 함께 숨 쉬며 더 재미있게 교육하기 위한 핵심 스킬 세트!</p>
+            </div>
+
+            <!-- Education Skill Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Curriculum Design -->
+                <div class="bg-white border-2 border-emerald-100/80 hover:border-fresh-primary hover:shadow-soft-neon transition-all duration-300 rounded-3xl p-6 shadow-sm">
+                    <h3 class="text-sm font-black mb-6 text-fresh-primary flex items-center gap-2">
+                        <i class="fa-solid fa-compass text-lg"></i>
+                        <span>스토리식 수업 설계 & 발문 교수법</span>
+                    </h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5 font-extrabold text-emerald-950">
+                                <span>게이미피케이션 놀이교구 기획</span>
+                                <span class="text-fresh-primary">95%</span>
+                            </div>
+                            <div class="w-full h-3 bg-emerald-50 rounded-full overflow-hidden">
+                                <div class="h-full bg-fresh-primary rounded-full w-[95%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5 font-extrabold text-emerald-950">
+                                <span>질문 유도형 하부르타 대화</span>
+                                <span class="text-fresh-primary">90%</span>
+                            </div>
+                            <div class="w-full h-3 bg-emerald-50 rounded-full overflow-hidden">
+                                <div class="h-full bg-fresh-primary rounded-full w-[90%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5 font-extrabold text-emerald-950">
+                                <span>스스로 발견하는 개념 구조 설계</span>
+                                <span class="text-fresh-primary">85%</span>
+                            </div>
+                            <div class="w-full h-3 bg-emerald-50 rounded-full overflow-hidden">
+                                <div class="h-full bg-fresh-primary rounded-full w-[85%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Media Content Production -->
+                <div class="bg-white border-2 border-emerald-100/80 hover:border-fresh-lime hover:shadow-soft-neon transition-all duration-300 rounded-3xl p-6 shadow-sm">
+                    <h3 class="text-sm font-black mb-6 text-emerald-600 flex items-center gap-2">
+                        <i class="fa-solid fa-paint-brush text-lg"></i>
+                        <span>비주얼 워크북 & 감성 일러스트 교재</span>
+                    </h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5 font-extrabold text-emerald-950">
+                                <span>디지털 일러스트 워크북 드로잉</span>
+                                <span class="text-emerald-600">92%</span>
+                            </div>
+                            <div class="w-full h-3 bg-emerald-50 rounded-full overflow-hidden">
+                                <div class="h-full bg-fresh-lime rounded-full w-[92%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5 font-extrabold text-emerald-950">
+                                <span>비주얼 인포그래픽 수업 도장 설계</span>
+                                <span class="text-emerald-600">90%</span>
+                            </div>
+                            <div class="w-full h-3 bg-emerald-50 rounded-full overflow-hidden">
+                                <div class="h-full bg-fresh-lime rounded-full w-[90%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5 font-extrabold text-emerald-950">
+                                <span>교육용 애니메이션 클립 숏폼 편집</span>
+                                <span class="text-emerald-600">80%</span>
+                            </div>
+                            <div class="w-full h-3 bg-emerald-50 rounded-full overflow-hidden">
+                                <div class="h-full bg-fresh-lime rounded-full w-[80%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EdTech & Collaboration -->
+                <div class="bg-white border-2 border-emerald-100/80 hover:border-fresh-peach hover:shadow-peach-neon transition-all duration-300 rounded-3xl p-6 shadow-sm">
+                    <h3 class="text-sm font-black mb-6 text-fresh-peach flex items-center gap-2">
+                        <i class="fa-solid fa-laptop-code text-lg"></i>
+                        <span>스마트 에듀테크 피드백 보드</span>
+                    </h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5 font-extrabold text-emerald-950">
+                                <span>온라인 실시간 화이트보드(Figma/Miro)</span>
+                                <span class="text-fresh-peach">90%</span>
+                            </div>
+                            <div class="w-full h-3 bg-emerald-50 rounded-full overflow-hidden">
+                                <div class="h-full bg-fresh-peach rounded-full w-[90%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5 font-extrabold text-emerald-950">
+                                <span>스마트 클래스 러닝 플랫폼 세팅</span>
+                                <span class="text-fresh-peach">95%</span>
+                            </div>
+                            <div class="w-full h-3 bg-emerald-50 rounded-full overflow-hidden">
+                                <div class="h-full bg-fresh-peach rounded-full w-[95%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5 font-extrabold text-emerald-950">
+                                <span>교육자용 구글 워크스페이스 도구</span>
+                                <span class="text-fresh-peach">88%</span>
+                            </div>
+                            <div class="w-full h-3 bg-emerald-50 rounded-full overflow-hidden">
+                                <div class="h-full bg-fresh-peach rounded-full w-[88%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlighted Educational Projects -->
+    <section id="projects" class="py-24 bg-white border-t border-b border-emerald-100/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div>
+                    <span class="text-xs font-black tracking-wider text-fresh-primary bg-emerald-100/50 px-4 py-2 rounded-full">CREATIVE WORKS</span>
+                    <h2 class="text-3xl sm:text-4xl font-black mt-4 text-emerald-950">지온 쌤의 생기발랄 교안 공방 🎨</h2>
+                </div>
+                <div class="mt-4 md:mt-0 max-w-sm">
+                    <span class="text-xs text-emerald-800/90 font-bold leading-relaxed">수업시간의 졸음을 싹 날려주는 김지온 표 싱그러운 교재 프로젝트를 터치해 구경하세요!</span>
+                </div>
+            </div>
+
+            <!-- Project Cards Grid with Interactive SVGs -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Project 1: History Game Set -->
+                <div class="bg-fresh-bg border-2 border-emerald-100/80 rounded-3xl overflow-hidden flex flex-col justify-between hover:scale-[1.03] transition-all duration-300 shadow-sm hover:shadow-soft-neon">
+                    <div>
+                        <!-- High Quality Custom Vector Header: History Game Board Illustration -->
+                        <div class="h-48 bg-gradient-to-tr from-emerald-400/20 via-fresh-lime/20 to-teal-100/30 flex flex-col justify-center items-center p-4 text-center relative border-b border-emerald-100/60">
+                            <!-- Floating Tag -->
+                            <span class="text-emerald-950 text-[9px] px-2.5 py-1 bg-white rounded-full absolute top-4 left-4 font-black shadow-sm">초등 역사 / RPG 보드게임</span>
+                            
+                            <!-- Custom SVG Graphic: Castle and Cards -->
+                            <svg viewBox="0 0 200 100" class="w-32 h-24 bounce-gentle">
+                                <!-- Castles Base -->
+                                <rect x="25" y="45" width="25" height="40" rx="3" fill="#34D399" />
+                                <rect x="32" y="25" width="11" height="20" rx="1" fill="#10B981" />
+                                <polygon points="30,25 38,10 46,25" fill="#FF8A7A" />
+                                <!-- Flag -->
+                                <line x1="38" y1="10" x2="38" y2="2" stroke="#162F22" stroke-width="2" />
+                                <polygon points="38,2 48,6 38,10" fill="#FACC15" />
+                                <!-- Cute Game Cards -->
+                                <g transform="translate(100, 30) rotate(15)">
+                                    <rect x="0" y="0" width="30" height="45" rx="4" fill="#ffffff" stroke="#162F22" stroke-width="2" />
+                                    <circle cx="15" cy="15" r="7" fill="#22D3EE" />
+                                    <line x1="5" y1="30" x2="25" y2="30" stroke="#84CC16" stroke-width="3" />
+                                </g>
+                                <g transform="translate(125, 25) rotate(-10)">
+                                    <rect x="0" y="0" width="30" height="45" rx="4" fill="#ffffff" stroke="#162F22" stroke-width="2" />
+                                    <path d="M15,10 L25,28 L5,28 Z" fill="#FF8A7A" />
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-black text-emerald-950">역사 퀘스트: 삼국의 여정</h3>
+                            <p class="text-xs text-emerald-900 leading-relaxed mt-2.5 font-medium">
+                                머리아픈 암기용 텍스트에서 과감히 벗어났습니다! 학생들이 삼국의 왕과 영웅이 되어 역사적 이벤트를 극복하며 지식을 체득하는 카드게임형 보드 워크북 패키지입니다.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[9px] font-bold bg-white text-emerald-800 border border-emerald-100 px-2 py-1 rounded-lg">협동 롤플레잉</span>
+                            <span class="text-[9px] font-bold bg-white text-emerald-800 border border-emerald-100 px-2 py-1 rounded-lg">실물 카드셋</span>
+                            <span class="text-[9px] font-bold bg-white text-emerald-800 border border-emerald-100 px-2 py-1 rounded-lg">스마트 QR</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-emerald-100/60">
+                            <span class="text-[10px] text-emerald-700 font-bold">100% 자체 기획 / 일러스트</span>
+                            <button onclick="showCustomToast('삼국 시대 역사 카드 실물 이미지 미리보기 준비중! 🌱', 'success')" class="text-xs font-bold text-fresh-primary hover:text-emerald-800 flex items-center gap-1">
+                                <span>교재 구경</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: AI Geometry -->
+                <div class="bg-fresh-bg border-2 border-emerald-100/80 rounded-3xl overflow-hidden flex flex-col justify-between hover:scale-[1.03] transition-all duration-300 shadow-sm hover:shadow-peach-neon">
+                    <div>
+                        <!-- High Quality Custom Vector Header: AI Geometry Train Illustration -->
+                        <div class="h-48 bg-gradient-to-tr from-fresh-peach/20 via-amber-100/10 to-pink-100/20 flex flex-col justify-center items-center p-4 text-center relative border-b border-emerald-100/60">
+                            <span class="text-orange-950 text-[9px] px-2.5 py-1 bg-white rounded-full absolute top-4 left-4 font-black shadow-sm">AI 기하학 / 태블릿 놀이</span>
+                            
+                            <!-- Custom SVG Graphic: Geometric blocks and screen -->
+                            <svg viewBox="0 0 200 100" class="w-32 h-24 bounce-gentle">
+                                <!-- Tablet Device Base -->
+                                <rect x="40" y="20" width="120" height="65" rx="6" fill="#162F22" />
+                                <rect x="45" y="24" width="110" height="57" rx="3" fill="#ffffff" />
+                                <!-- Geometric colorful shapes emerging -->
+                                <circle cx="70" cy="50" r="16" fill="#FACC15" opacity="0.8" />
+                                <rect x="92" y="38" width="22" height="22" fill="#FF8A7A" transform="rotate(15 103 49)" opacity="0.8" />
+                                <polygon points="135,35 150,60 120,60" fill="#22D3EE" opacity="0.8" />
+                                <!-- Pencil overlay -->
+                                <g transform="translate(140, 15) rotate(45)">
+                                    <rect x="0" y="0" width="8" height="35" fill="#10B981" rx="1" />
+                                    <polygon points="4,-8 -1,0 9,0" fill="#FF8A7A" />
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-black text-emerald-950">AI 매쓰랩 (Math Lab)</h3>
+                            <p class="text-xs text-emerald-900 leading-relaxed mt-2.5 font-medium">
+                                지루하고 딱딱한 공식 문제집은 저리가라! 수학 도장의 입체적인 기하 도형 원리를 20살의 상상력을 가미해 손그림 일러스트 캐릭터 카드로 풀어낸 신개념 에듀테크 워크시트입니다.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[9px] font-bold bg-white text-emerald-800 border border-emerald-100 px-2 py-1 rounded-lg">기하 그래픽</span>
+                            <span class="text-[9px] font-bold bg-white text-emerald-800 border border-emerald-100 px-2 py-1 rounded-lg">태블릿 동기화</span>
+                            <span class="text-[9px] font-bold bg-white text-emerald-800 border border-emerald-100 px-2 py-1 rounded-lg">수학 융합</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-emerald-100/60">
+                            <span class="text-[10px] text-emerald-700 font-bold">기하 일러스트 자체 편집</span>
+                            <button onclick="showCustomToast('도형 일러스트 교구 가이드북 다운로드 준비중! ✏️', 'success')" class="text-xs font-bold text-fresh-primary hover:text-emerald-800 flex items-center gap-1">
+                                <span>교재 구경</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Habruta Box -->
+                <div class="bg-fresh-bg border-2 border-emerald-100/80 rounded-3xl overflow-hidden flex flex-col justify-between hover:scale-[1.03] transition-all duration-300 shadow-sm hover:shadow-soft-neon">
+                    <div>
+                        <!-- High Quality Custom Vector Header: Communication Dialogue Box -->
+                        <div class="h-48 bg-gradient-to-tr from-fresh-sky/20 via-emerald-100/20 to-teal-100/30 flex flex-col justify-center items-center p-4 text-center relative border-b border-emerald-100/60">
+                            <span class="text-cyan-950 text-[9px] px-2.5 py-1 bg-white rounded-full absolute top-4 left-4 font-black shadow-sm">토론 수업 / 다정 감성 대화</span>
+                            
+                            <!-- Custom SVG Graphic: Speech Bubbles with sprouts -->
+                            <svg viewBox="0 0 200 100" class="w-32 h-24 bounce-gentle">
+                                <!-- Speech bubbles facing each other -->
+                                <g transform="translate(20, 20)">
+                                    <rect x="0" y="0" width="70" height="40" rx="15" fill="#FF8A7A" />
+                                    <polygon points="15,40 25,40 20,48" fill="#FF8A7A" />
+                                    <!-- Eye stickers on bubble -->
+                                    <circle cx="28" cy="20" r="2.5" fill="#ffffff" />
+                                    <circle cx="42" cy="20" r="2.5" fill="#ffffff" />
+                                    <path d="M32,26 Q35,29 38,26" stroke="#ffffff" stroke-width="2" fill="none" />
+                                </g>
+                                <g transform="translate(100, 35)">
+                                    <rect x="0" y="0" width="75" height="42" rx="15" fill="#22D3EE" />
+                                    <polygon points="50,42 60,42 55,50" fill="#22D3EE" />
+                                    <!-- Leaf Sprouting inside dialog -->
+                                    <path d="M 32 12 Q 38 4, 38 18 Q 38 28, 38 34" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+                                    <path d="M 38 18 Q 48 10, 38 18 Q 28 10, 38 18" fill="#ffffff" />
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-black text-emerald-950">하부르타 마음 대화 카드</h3>
+                            <p class="text-xs text-emerald-900 leading-relaxed mt-2.5 font-medium">
+                                대화를 어색해하는 교사와 부모, 아이들이 맛있는 식사를 먹듯 즐겁게 마음을 터놓을 수 있게 한 질문 카드 세트입니다. 귀여운 감성 그림 도장으로 구성되어 큰 호응을 얻고 있습니다.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[9px] font-bold bg-white text-emerald-800 border border-emerald-100 px-2 py-1 rounded-lg">하부르타 질문</span>
+                            <span class="text-[9px] font-bold bg-white text-emerald-800 border border-emerald-100 px-2 py-1 rounded-lg">감성 일러스트</span>
+                            <span class="text-[9px] font-bold bg-white text-emerald-800 border border-emerald-100 px-2 py-1 rounded-lg">마음 소통</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-emerald-100/60">
+                            <span class="text-[10px] text-emerald-700 font-bold">감정 힐링 교육 도구</span>
+                            <button onclick="showCustomToast('마음 대화 카드 실물 세트 예약 구매 문의 안내! 💌', 'success')" class="text-xs font-bold text-fresh-primary hover:text-emerald-800 flex items-center gap-1">
+                                <span>교재 구경</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Education Chemistry Quiz Game -->
+    <section id="interactive-quiz" class="py-24 bg-gradient-to-b from-white to-fresh-bg relative">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="bg-gradient-to-tr from-white via-emerald-50/40 to-white border-4 border-emerald-100 rounded-3xl p-6 sm:p-12 shadow-soft-neon relative overflow-hidden">
+                
+                <!-- Large decorative background sprout SVG -->
+                <div class="absolute -top-12 -left-12 w-36 h-36 opacity-10 pointer-events-none">
+                    <svg viewBox="0 0 100 100" class="fill-fresh-primary">
+                        <path d="M 50 10 C 20 40, 40 80, 50 90 C 60 80, 80 40, 50 10 Z" />
+                    </svg>
+                </div>
+
+                <div class="text-center mb-10">
+                    <span class="text-xs font-black px-4 py-2 bg-emerald-100/80 text-emerald-900 rounded-full">지온 쌤의 에듀 게임 🎲</span>
+                    <h2 class="text-2xl sm:text-3xl font-black mt-4 text-emerald-950">우리는 어떤 수업 케미를 가지고 있을까요?</h2>
+                    <p class="text-emerald-800/80 text-xs sm:text-sm mt-3 font-semibold">간단한 3가지 배움 성향 퀴즈를 풀고 나와의 수업 케미 100%에 도전해 보세요! 🍭</p>
+                </div>
+
+                <!-- Quiz Card Container -->
+                <div id="quiz-card" class="bg-white/95 border-2 border-emerald-100 rounded-2xl p-6 relative shadow-sm">
+                    <!-- Progress Bar -->
+                    <div class="w-full h-2 bg-emerald-50 rounded-full overflow-hidden absolute top-0 left-0 right-0">
+                        <div id="quiz-progress" class="h-full bg-fresh-primary transition-all duration-300" style="width: 33%"></div>
+                    </div>
+
+                    <!-- Step 1: Question 1 -->
+                    <div id="quiz-step-1" class="space-y-6 mt-2">
+                        <div class="text-center font-black text-xs text-fresh-primary tracking-widest">QUESTION 01 / 03</div>
+                        <h3 class="text-base sm:text-lg font-black text-center text-emerald-950 leading-relaxed">아이들과 학습 주제를 나눌 때, 어떤 교안 디자인에 가슴이 먼저 뛰나요?</h3>
+                        
+                        <div class="grid grid-cols-1 gap-3">
+                            <button onclick="submitAnswer(1, 'A')" class="w-full p-4 bg-emerald-50/20 border-2 border-emerald-100 hover:border-fresh-primary hover:bg-emerald-50/50 rounded-2xl text-left text-xs sm:text-sm transition-all flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-100 text-fresh-primary flex items-center justify-center font-black text-xs shrink-0">A</span>
+                                <span class="text-emerald-950 font-black">아기자기한 일러스트, 직접 자르고 맞추는 게이밍 미션 스토리 교안!</span>
+                            </button>
+                            <button onclick="submitAnswer(1, 'B')" class="w-full p-4 bg-emerald-50/20 border-2 border-emerald-100 hover:border-fresh-primary hover:bg-emerald-50/50 rounded-2xl text-left text-xs sm:text-sm transition-all flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-100 text-fresh-primary flex items-center justify-center font-black text-xs shrink-0">B</span>
+                                <span class="text-emerald-950 font-black">체계적인 개념 요약본과 텍스트 문제 풀이로 무장한 초강력 시험 자습 프린트!</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Question 2 (Hidden by Default) -->
+                    <div id="quiz-step-2" class="space-y-6 mt-2 hidden">
+                        <div class="text-center font-black text-xs text-fresh-primary tracking-widest">QUESTION 02 / 03</div>
+                        <h3 class="text-base sm:text-lg font-black text-center text-emerald-950 leading-relaxed">수업 중 엉뚱하지만 상상력이 번뜩이는 꼬리 질문이 튀어나오면?</h3>
+                        
+                        <div class="grid grid-cols-1 gap-3">
+                            <button onclick="submitAnswer(2, 'A')" class="w-full p-4 bg-emerald-50/20 border-2 border-emerald-100 hover:border-fresh-primary hover:bg-emerald-50/50 rounded-2xl text-left text-xs sm:text-sm transition-all flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-100 text-fresh-primary flex items-center justify-center font-black text-xs shrink-0">A</span>
+                                <span class="text-emerald-950 font-black">대환영! 수업 흐름을 잠시 멈추고 꼬리 질문을 유리칠판에 펼쳐 함께 마음껏 생각 놀이를 한다.</span>
+                            </button>
+                            <button onclick="submitAnswer(2, 'B')" class="w-full p-4 bg-emerald-50/20 border-2 border-emerald-100 hover:border-fresh-primary hover:bg-emerald-50/50 rounded-2xl text-left text-xs sm:text-sm transition-all flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-100 text-fresh-primary flex items-center justify-center font-black text-xs shrink-0">B</span>
+                                <span class="text-emerald-950 font-black">진도가 밀리지 않도록 재빠르게 상황을 교통정리한 후, 예정된 정석 교육 단계를 밟아 나간다.</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Question 3 (Hidden by Default) -->
+                    <div id="quiz-step-3" class="space-y-6 mt-2 hidden">
+                        <div class="text-center font-black text-xs text-fresh-primary tracking-widest">QUESTION 03 / 03</div>
+                        <h3 class="text-base sm:text-lg font-black text-center text-emerald-950 leading-relaxed">지온 쌤의 교재와 융합하기 가장 이상적인 에듀테크 피드백 툴은?</h3>
+                        
+                        <div class="grid grid-cols-1 gap-3">
+                            <button onclick="submitAnswer(3, 'A')" class="w-full p-4 bg-emerald-50/20 border-2 border-emerald-100 hover:border-fresh-primary hover:bg-emerald-50/50 rounded-2xl text-left text-xs sm:text-sm transition-all flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-100 text-fresh-primary flex items-center justify-center font-black text-xs shrink-0">A</span>
+                                <span class="text-emerald-950 font-black">아이들이 각자 모바일 폰으로 접속해 예쁜 가상 포스트잇 벽에 실시간 아이디어를 붙이는 참여형 보드!</span>
+                            </button>
+                            <button onclick="submitAnswer(3, 'B')" class="w-full p-4 bg-emerald-50/20 border-2 border-emerald-100 hover:border-fresh-primary hover:bg-emerald-50/50 rounded-2xl text-left text-xs sm:text-sm transition-all flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-100 text-fresh-primary flex items-center justify-center font-black text-xs shrink-0">B</span>
+                                <span class="text-emerald-950 font-black">선생님이 일방적으로 강의 슬라이드를 화면에 띄우고 아이들은 공책에 오롯이 수동적으로 기록하는 방식!</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Result Stage (Hidden by Default) -->
+                    <div id="quiz-result" class="space-y-6 mt-2 text-center hidden">
+                        <!-- Custom Trophy/Sprout SVG -->
+                        <div class="w-24 h-24 mx-auto bounce-gentle">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <!-- Trophy Body -->
+                                <path d="M 30 20 L 70 20 L 65 55 C 65 70, 35 70, 35 55 Z" fill="#FACC15" stroke="#162F22" stroke-width="4" />
+                                <rect x="42" y="68" width="16" height="15" fill="#EAB308" stroke="#162F22" stroke-width="4" />
+                                <ellipse cx="50" cy="83" rx="20" ry="8" fill="#FACC15" stroke="#162F22" stroke-width="4" />
+                                <!-- Sprout leaf emerging from cup -->
+                                <path d="M 50 35 Q 38 15, 50 5 Q 62 15, 50 35" fill="#10B981" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-black text-emerald-950">지온 쌤과의 교육 케미 지수 결과</h3>
+                        
+                        <div class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-fresh-primary to-fresh-lime my-4" id="chem-score">100%</div>
+                        
+                        <p id="chem-desc" class="text-emerald-900/90 text-xs sm:text-sm max-w-lg mx-auto leading-relaxed font-bold">
+                            축하드려요! 20살 지온 쌤의 생기 넘치는 교육 파동을 100% 공명하는 우주 환상의 학습 소울메이트입니다!
+                        </p>
+
+                        <div class="pt-4 flex flex-wrap justify-center gap-3">
+                            <button onclick="resetQuiz()" class="px-6 py-3 bg-white border border-emerald-200 text-emerald-800 rounded-2xl text-xs font-bold hover:bg-emerald-50 transition-all">
+                                <i class="fa-solid fa-rotate-left mr-1"></i> 다시 테스트하기
+                            </button>
+                            <button onclick="scrollToSection('guestbook')" class="px-6 py-3 bg-gradient-to-r from-fresh-primary to-emerald-600 text-white rounded-2xl text-xs font-bold hover:shadow-lg hover:shadow-emerald-300/40 transition-all">
+                                💌 포스트잇 방명록에 소문내기
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guestbook Section (Post-it style) -->
+    <section id="guestbook" class="py-24 bg-fresh-bg border-t border-emerald-100/60 flex-grow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-black tracking-wider text-fresh-primary bg-emerald-100/50 px-4 py-2 rounded-full">COMMUNITY</span>
+                <h2 class="text-3xl sm:text-4xl font-black mt-4 text-emerald-950">지온 쌤의 포스트잇 보드 💌</h2>
+                <p class="text-emerald-800/80 mt-3 text-sm font-semibold">지온 쌤의 배움 발전소에 따뜻한 비타민 한 구절을 콕! 붙여주세요.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Guestbook Form (4 columns) -->
+                <div class="lg:col-span-4 bg-white border-2 border-emerald-100 rounded-3xl p-6 h-fit shadow-sm relative">
+                    <!-- Cute tape deco on top of form -->
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 bg-emerald-200/50 backdrop-blur-sm rounded-sm rotate-1"></div>
+
+                    <h3 class="text-sm font-black mb-4 flex items-center gap-2 text-emerald-950 pt-2">
+                        <i class="fa-solid fa-pen-nib text-fresh-primary"></i>
+                        <span>메모지 기입하기</span>
+                    </h3>
+                    <form id="guestbook-form" onsubmit="handleGuestbookSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-[10px] font-bold text-emerald-800 mb-1">나의 닉네임 / 성함</label>
+                            <input type="text" id="guest-name" required class="w-full px-4 py-2.5 bg-fresh-bg border border-emerald-100 rounded-xl focus:border-fresh-primary text-xs outline-none transition-all text-emerald-950 placeholder-emerald-900/40 font-bold" placeholder="예: 햇살맘, 동글쌤">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-emerald-800 mb-1">메모지 컬러 선택</label>
+                            <select id="guest-color" class="w-full px-4 py-2.5 bg-fresh-bg border border-emerald-100 rounded-xl focus:border-fresh-primary text-xs outline-none transition-all text-emerald-950 font-bold">
+                                <option value="postit-mint">🌱 달콤 민트소다</option>
+                                <option value="postit-yellow">💛 싱글 레몬</option>
+                                <option value="postit-pink">🌸 하트 피치</option>
+                                <option value="postit-sky">💧 소다 스카이</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-emerald-800 mb-1">방문자 역할</label>
+                            <select id="guest-avatar" class="w-full px-4 py-2.5 bg-fresh-bg border border-emerald-100 rounded-xl focus:border-fresh-primary text-xs outline-none transition-all text-emerald-950 font-bold">
+                                <option value="🌱">🌱 미래의 호기심 꿈나무</option>
+                                <option value="🍎">🍎 자상한 동반자 학부모님</option>
+                                <option value="🏫">🏫 멋진 초등학교 현직 교사</option>
+                                <option value="💼">💼 에듀테크 협업 디렉터</option>
+                                <option value="✨">✨ 배움을 모험하는 모험가</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-emerald-800 mb-1">지온 쌤에게 보낼 상큼 비타민 응원</label>
+                            <textarea id="guest-msg" rows="4" required class="w-full px-4 py-2.5 bg-fresh-bg border border-emerald-100 rounded-xl focus:border-fresh-primary text-xs outline-none transition-all text-emerald-950 placeholder-emerald-900/40 font-bold resize-none" placeholder="김지온 선생님! 워크북 디자인이 너무 싱그럽고 예뻐서 애들이 정말 좋아해요!"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-gradient-to-r from-fresh-primary to-emerald-600 hover:shadow-lg hover:shadow-emerald-300/40 text-white font-extrabold rounded-xl text-xs transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-thumbtack text-[10px]"></i>
+                            <span>칠판보드에 콕 붙이기</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Guestbook Messages List (8 columns) -->
+                <div class="lg:col-span-8 space-y-5">
+                    <div class="flex items-center justify-between border-b border-emerald-100 pb-4">
+                        <h3 class="text-sm font-black flex items-center gap-2 text-emerald-950">
+                            <i class="fa-solid fa-envelopes-bulk text-fresh-peach text-lg"></i>
+                            <span>다닥다닥 붙은 응원 스티커판</span>
+                        </h3>
+                        <span id="guestbook-count" class="text-xs bg-emerald-100 text-emerald-900 font-extrabold px-3 py-1 rounded-full">0 Comments</span>
+                    </div>
+
+                    <!-- Post-it Grid container -->
+                    <div id="messages-list" class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-h-[520px] overflow-y-auto pr-2">
+                        <!-- Messages render dynamically via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-950 py-12 text-center text-emerald-300/80 text-xs">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="font-bold">
+                &copy; 2026 Jion Kim. Designed with fresh 20-year-old vibes 🍃. All rights reserved.
+            </div>
+            <div class="flex space-x-6 text-emerald-300 font-black">
+                <a href="#hero" class="hover:text-white transition-colors">🎈 맨 위로</a>
+                <a href="#profile-section" class="hover:text-white transition-colors">유리칠판</a>
+                <a href="#skills" class="hover:text-white transition-colors">핵심역량</a>
+                <a href="#guestbook" class="hover:text-white transition-colors">방명록</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ---------------------------------------------------- */
+        /* 1. Global Utilities & Custom Toast Notification       */
+        /* ---------------------------------------------------- */
+        function showCustomToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = 'p-4 rounded-2xl shadow-soft-neon text-xs font-bold flex items-center justify-between border transform translate-y-2 opacity-0 transition-all duration-300 ease-out bg-white/95 backdrop-blur pointer-events-auto w-full border-emerald-100';
+            
+            let iconColor = 'text-fresh-primary';
+            let icon = '<i class="fa-solid fa-seedling"></i>';
+
+            if (type === 'success') {
+                iconColor = 'text-fresh-primary';
+                icon = '<i class="fa-solid fa-lemon text-fresh-lemon"></i>';
+            } else if (type === 'warning') {
+                iconColor = 'text-fresh-peach';
+                icon = '<i class="fa-solid fa-candy-cane"></i>';
+            } else if (type === 'error') {
+                iconColor = 'text-rose-500';
+                icon = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            }
+
+            toast.innerHTML = `
+                <div class="flex items-center gap-2.5">
+                    <span class="${iconColor}">${icon}</span>
+                    <span class="text-emerald-950">${message}</span>
+                </div>
+                <button onclick="this.parentElement.remove()" class="text-emerald-400 hover:text-emerald-600 text-xs ml-3">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            `;
+
+            container.appendChild(toast);
+
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            // Auto-dismiss
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        /* ---------------------------------------------------- */
+        /* 2. Interactive Sparkle & Leaf & Lemon Canvas Engine  */
+        /* ---------------------------------------------------- */
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function resizeCanvas() {
+            const parent = canvas.parentElement;
+            canvas.width = parent.clientWidth;
+            canvas.height = parent.clientHeight;
+        }
+
+        class ForestLeafAndLemon {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height + canvas.height * 0.1;
+                this.vx = (Math.random() - 0.5) * 0.4;
+                this.vy = -(Math.random() * 0.4 + 0.15); // Float upwards slowly
+                this.size = Math.random() * 12 + 8;
+                this.angle = Math.random() * Math.PI * 2;
+                this.angleSpeed = (Math.random() - 0.5) * 0.02;
+                
+                // Particle types: 0 = Mint Leaf, 1 = Lemon Slice, 2 = Sparkle
+                this.type = Math.floor(Math.random() * 3);
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.angle += this.angleSpeed;
+                
+                if (this.y < -this.size || this.x < -this.size || this.x > canvas.width + this.size) {
+                    this.reset();
+                    this.y = canvas.height + this.size;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+
+                if (this.type === 0) {
+                    // Draw Sweet Mint Leaf (🌱)
+                    ctx.fillStyle = 'rgba(16, 185, 129, 0.12)';
+                    ctx.strokeStyle = 'rgba(16, 185, 129, 0.25)';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -this.size);
+                    ctx.quadraticCurveTo(-this.size/1.5, -this.size/2, 0, this.size);
+                    ctx.quadraticCurveTo(this.size/1.5, -this.size/2, 0, -this.size);
+                    ctx.fill();
+                    ctx.stroke();
+                } else if (this.type === 1) {
+                    // Draw Fresh Lemon Slice (🍋)
+                    ctx.fillStyle = 'rgba(250, 204, 21, 0.1)';
+                    ctx.strokeStyle = 'rgba(234, 179, 8, 0.25)';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                    // Lemon Radials
+                    ctx.beginPath();
+                    for(let i=0; i<8; i++) {
+                        let rad = (Math.PI / 4) * i;
+                        ctx.moveTo(0,0);
+                        ctx.lineTo(Math.cos(rad)*this.size, Math.sin(rad)*this.size);
+                    }
+                    ctx.stroke();
+                } else {
+                    // Draw Magical Star Sparkle
+                    ctx.fillStyle = 'rgba(34, 211, 238, 0.12)';
+                    ctx.beginPath();
+                    for (let i = 0; i < 4; i++) {
+                        ctx.rotate(Math.PI / 2);
+                        ctx.lineTo(0, this.size);
+                        ctx.lineTo(this.size/4, 0);
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            resizeCanvas();
+            particles = [];
+            const particleCount = Math.floor(canvas.width / 40);
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new ForestLeafAndLemon());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', initParticles);
+
+        /* ---------------------------------------------------- */
+        /* 3. Spawn Decorative Sticker Interaction             */
+        /* ---------------------------------------------------- */
+        const STICKER_ICONS = ['🌱', '🍋', '🍇', '❤️', '🎈', '⭐', '🧸', '🍭', '🎨', '✏️'];
+        function spawnStickerEffect(e) {
+            // Prevent spawning inside interactive button elements
+            if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') {
+                return;
+            }
+
+            const x = e.pageX;
+            const y = e.pageY;
+
+            const sticker = document.createElement('div');
+            sticker.className = 'spawned-sticker text-3xl select-none';
+            sticker.style.left = `${x}px`;
+            sticker.style.top = `${y}px`;
+            
+            // Randomly select a fresh sticker icon
+            const randomSticker = STICKER_ICONS[Math.floor(Math.random() * STICKER_ICONS.length)];
+            sticker.textContent = randomSticker;
+
+            document.body.appendChild(sticker);
+
+            // Clean up sticker node after animation completes
+            setTimeout(() => {
+                sticker.remove();
+            }, 1000);
+        }
+
+        /* ---------------------------------------------------- */
+        /* 4. Dual Profile Navigation (Visual / Board Tabs)     */
+        /* ---------------------------------------------------- */
+        function switchProfileView(viewType) {
+            const btnVisual = document.getElementById('btn-visual-view');
+            const btnBoard = document.getElementById('btn-board-view');
+            const viewVisual = document.getElementById('view-visual');
+            const viewBoard = document.getElementById('view-board');
+
+            if (viewType === 'visual') {
+                btnVisual.className = "flex items-center space-x-2 px-6 py-3 rounded-xl text-xs font-bold transition-all bg-fresh-primary text-white shadow-soft-neon";
+                btnBoard.className = "flex items-center space-x-2 px-6 py-3 rounded-xl text-xs font-bold transition-all text-emerald-800 hover:text-fresh-primary";
+                
+                viewVisual.classList.remove('hidden');
+                setTimeout(() => { viewVisual.classList.replace('opacity-0', 'opacity-100'); }, 50);
+                viewBoard.classList.replace('opacity-100', 'opacity-0');
+                setTimeout(() => { viewBoard.classList.add('hidden'); }, 300);
+            } else {
+                btnBoard.className = "flex items-center space-x-2 px-6 py-3 rounded-xl text-xs font-bold transition-all bg-fresh-primary text-white shadow-soft-neon";
+                btnVisual.className = "flex items-center space-x-2 px-6 py-3 rounded-xl text-xs font-bold transition-all text-emerald-800 hover:text-fresh-primary";
+                
+                viewBoard.classList.remove('hidden');
+                setTimeout(() => { viewBoard.classList.replace('opacity-0', 'opacity-100'); }, 50);
+                viewVisual.classList.replace('opacity-100', 'opacity-0');
+                setTimeout(() => { viewVisual.classList.add('hidden'); }, 300);
+            }
+        }
+
+        /* ---------------------------------------------------- */
+        /* 5. Smart Glass-Board Content Simulator               */
+        /* ---------------------------------------------------- */
+        const boardOutput = document.getElementById('board-output');
+
+        const BOARD_CONTENTS = {
+            philosophy: `<span class="text-fresh-primary border-b-2 border-emerald-300 pb-1.5 font-black text-2xl">🌱 지온 쌤의 생기발랄 배움 공식 3가지</span><br><br>
+                1. <span class="bg-emerald-100 text-emerald-950 font-extrabold px-2.5 py-0.5 rounded-full text-lg">보물찾기 놀이처럼:</span> 암기만 강요하는 공부는 노노! 미로 속 숨겨진 정답 카드를 찾아내는 기가 막힌 보물지도형 교안을 만듭니다.<br><br>
+                2. <span class="bg-emerald-100 text-emerald-950 font-extrabold px-2.5 py-0.5 rounded-full text-lg">20살의 비주얼 감성:</span> 힙한 캐릭터, 감각적 배치, 에듀테크 상호작용 피드백을 가미해 눈을 사로잡습니다.`,
+            materials: `<span class="text-amber-500 border-b-2 border-amber-300 pb-1.5 font-black text-2xl">💛 강력 추천! 지온 쌤 시그니처 교구들</span><br><br>
+                • <span class="text-amber-950 font-black">초등 역사 '삼국의 여정' RPG 보드게임 팩</span> - 실물 영웅 카드 수록<br><br>
+                • <span class="text-amber-950 font-black">AI 융합 기하학 매쓰랩</span> - 인포그래픽 수채화 디자인 워크시트<br><br>
+                • <span class="text-amber-950 font-black">하부르타 질문 대화카드 '밥상 50선'</span> - 부모님과 소통하는 귀여운 감성 디자인 세트`,
+            method: `<span class="text-rose-500 border-b-2 border-rose-300 pb-1.5 font-black text-2xl">🧡 교실 텐션 UP! 톡톡 튀는 소통 스킬</span><br><br>
+                • <span class="text-rose-950 font-black">1단계: 과일 대화 브레이킹</span> - 수업 시작 직후 5분간 질문 카드로 수다 떨기!<br><br>
+                • <span class="text-rose-950 font-black">2단계: 협동 스토리 메이킹</span> - 모둠별 보드게임을 진행하며 교구 마일리지를 획득하기!<br><br>
+                • <span class="text-rose-950 font-black">3단계: 가상 포스트잇 성찰</span> - 태블릿으로 각자의 오늘 배움을 전송하기!`,
+            welcome: `<span class="text-cyan-600 border-b-2 border-cyan-300 pb-1.5 font-black text-2xl">💙 지온 쌤 놀이터를 방문해주신 분들께</span><br><br>
+                "20살만이 선보일 수 있는 순수하고 찬란한 열정을 가득 담아낸 배움의 정원을 설계하겠습니다. 언제든지 귀여운 포스트잇 스티커 방명록에 발도장을 남겨주세요! 놀이하는 교육을 약속드려요!"`
+        };
+
+        function writeOnBoard(topic) {
+            if (topic === 'clear') {
+                boardOutput.innerHTML = `<div class="text-emerald-500 font-extrabold text-xs">유리보드를 깔끔하게 지웠습니다. 아래의 마커 버튼으로 유리칠판을 채워보세요! 🍭</div>`;
+                showCustomToast("유리보드를 지우개로 닦아냈습니다.", "warning");
+                return;
+            }
+
+            const targetText = BOARD_CONTENTS[topic];
+            if (targetText) {
+                boardOutput.innerHTML = `
+                    <div class="font-hand text-3xl leading-relaxed animate-fade-in text-emerald-950">
+                        ${targetText}
+                    </div>
+                `;
+                showCustomToast(`마커 필기가 유리칠판에 상큼하게 업데이트되었습니다!`);
+            }
+        }
+
+        /* ---------------------------------------------------- */
+        /* 6. Interactive Educational Chemistry Quiz Engine     */
+        /* ---------------------------------------------------- */
+        let quizAnswers = { q1: '', q2: '', q3: '' };
+
+        function submitAnswer(questionNum, val) {
+            quizAnswers[`q${questionNum}`] = val;
+            
+            if (questionNum === 1) {
+                document.getElementById('quiz-step-1').classList.add('hidden');
+                document.getElementById('quiz-step-2').classList.remove('hidden');
+                document.getElementById('quiz-progress').style.width = '66%';
+            } else if (questionNum === 2) {
+                document.getElementById('quiz-step-2').classList.add('hidden');
+                document.getElementById('quiz-step-3').classList.remove('hidden');
+                document.getElementById('quiz-progress').style.width = '100%';
+            } else if (questionNum === 3) {
+                document.getElementById('quiz-step-3').classList.add('hidden');
+                calculateQuizResult();
+            }
+        }
+
+        function calculateQuizResult() {
+            let aScore = 0;
+            if (quizAnswers.q1 === 'A') aScore++;
+            if (quizAnswers.q2 === 'A') aScore++;
+            if (quizAnswers.q3 === 'A') aScore++;
+
+            const scorePercent = Math.round((aScore / 3) * 100);
+            const scoreEl = document.getElementById('chem-score');
+            const descEl = document.getElementById('chem-desc');
+
+            scoreEl.textContent = `${scorePercent}%`;
+
+            if (scorePercent === 100) {
+                descEl.innerHTML = `<strong>완벽 상큼한 에듀 스파크 프렌즈! (100점)</strong><br>아이들의 개성과 주도적인 몰입을 완벽하게 수용하고 격려하는 최고의 리액션 파트너이십니다! 지온 쌤이 그려내는 모험 중심 교구들과 매칭되면 환상적인 시너지가 나타납니다!`;
+            } else if (scorePercent >= 60) {
+                descEl.innerHTML = `<strong>신선한 융합형 배움 서포터 (66점)</strong><br>체계적 이론 공부와 유연한 배움 놀이의 균형을 중시하는 아주 든든한 멘토이십니다. 지온 쌤의 재미난 롤플레잉 워크북을 보조제나 리프레시 게임으로 연계하면 최적의 밸런스 수업이 만들어집니다.`;
+            } else {
+                descEl.innerHTML = `<strong>정석적 시스템 수호 교사 (33점)</strong><br>교과서 지도의 명확함과 성실한 손필기 암기를 선호하시는 신중한 동반자이십니다! 정통적인 자습 형태를 지키시면서, 지온 쌤의 통통 튀는 이벤트 게임 교구는 단원 마감 시 특별 깜짝 파티용 선물로 살포시 활용해 보세요!`;
+            }
+
+            document.getElementById('quiz-result').classList.remove('hidden');
+        }
+
+        function resetQuiz() {
+            quizAnswers = { q1: '', q2: '', q3: '' };
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-step-1').classList.remove('hidden');
+            document.getElementById('quiz-progress').style.width = '33%';
+        }
+
+        /* ---------------------------------------------------- */
+        /* 7. LocalStorage Realtime Guestbook Engine             */
+        /* ---------------------------------------------------- */
+        let guestbookItems = [];
+
+        // Dynamic initial fresh mock data
+        const INITIAL_MOCKS = [
+            { id: 1, name: "이민우 초등 교사", avatar: "🏫", color: "postit-mint", msg: "지온 쌤 삼국시대 보드게임 덕에 우리반 애들이 처음으로 역사 시간에 소리 지르고 신나게 놀았습니다! 20살의 예술적 감성에 무릎을 탁 치고 갑니다.", date: "2026-06-02 11:15", likes: 32 },
+            { id: 2, name: "혜인맘", avatar: "🍎", color: "postit-yellow", msg: "수학만 보면 머리 아프다던 아이가 기하학 캐릭터 그림 카드 만지작거리면서 저한테 직접 각도를 설명해 주네요. 고마워요 선생님!", date: "2026-06-02 14:02", likes: 21 }
+        ];
+
+        function loadGuestbook() {
+            const saved = localStorage.getItem('jion_fresh_guestbook_v3');
+            if (saved) {
+                try {
+                    guestbookItems = JSON.parse(saved);
+                } catch (e) {
+                    guestbookItems = [...INITIAL_MOCKS];
+                }
+            } else {
+                guestbookItems = [...INITIAL_MOCKS];
+                saveGuestbookToStorage();
+            }
+            renderGuestbook();
+        }
+
+        function saveGuestbookToStorage() {
+            localStorage.setItem('jion_fresh_guestbook_v3', JSON.stringify(guestbookItems));
+        }
+
+        function renderGuestbook() {
+            const listEl = document.getElementById('messages-list');
+            const countEl = document.getElementById('guestbook-count');
+            
+            listEl.innerHTML = '';
+            countEl.textContent = `${guestbookItems.length} 장의 스티커`;
+
+            if (guestbookItems.length === 0) {
+                listEl.innerHTML = `
+                    <div class="col-span-1 sm:col-span-2 p-8 text-center text-emerald-700/60 bg-white rounded-3xl border-2 border-dashed border-emerald-200">
+                        <i class="fa-solid fa-note-sticky text-3xl mb-2 text-fresh-primary animate-bounce"></i>
+                        <p class="text-xs font-black">아직 붙여진 스티커가 없어요. 첫 번째 상큼한 응원을 흔적으로 남겨보세요!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const sorted = [...guestbookItems].sort((a,b) => b.id - a.id);
+
+            sorted.forEach(item => {
+                const itemEl = document.createElement('div');
+                const postitTheme = item.color || 'postit-mint';
+                itemEl.className = `${postitTheme} p-5 rounded-2xl shadow-md flex flex-col justify-between hover:scale-[1.04] transition-all duration-300 relative border border-emerald-100/10 min-h-[160px]`;
+                
+                itemEl.innerHTML = `
+                    <div>
+                        <!-- Sticky top tape deco effect -->
+                        <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-4.5 bg-white/50 backdrop-blur-sm rounded-sm"></div>
+                        
+                        <div class="flex items-center justify-between mb-3.5">
+                            <span class="text-xl">${item.avatar || '🌱'}</span>
+                            <span class="text-[9px] text-emerald-800/60 font-black font-mono">${item.date}</span>
+                        </div>
+                        <h4 class="font-black text-xs text-emerald-950 mb-1.5">${escapeHtml(item.name)}</h4>
+                        <p class="text-xs text-emerald-900 leading-relaxed font-bold break-words">${escapeHtml(item.msg)}</p>
+                    </div>
+                    
+                    <!-- Bottom Controls -->
+                    <div class="flex items-center justify-between mt-5 pt-3 border-t border-emerald-900/10">
+                        <button onclick="likeMessage(${item.id})" class="text-[10px] text-emerald-950 hover:text-rose-600 transition-colors flex items-center gap-1 font-black">
+                            <i class="fa-solid fa-heart text-rose-500"></i>
+                            <span>좋아요 (${item.likes})</span>
+                        </button>
+                        <button onclick="deleteMessage(${item.id})" class="text-[10px] text-emerald-900/40 hover:text-rose-600 transition-colors font-black">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(itemEl);
+            });
+        }
+
+        function handleGuestbookSubmit(e) {
+            e.preventDefault();
+            const nameField = document.getElementById('guest-name');
+            const colorField = document.getElementById('guest-color');
+            const avatarField = document.getElementById('guest-avatar');
+            const msgField = document.getElementById('guest-msg');
+
+            const name = nameField.value.trim();
+            const color = colorField.value;
+            const avatar = avatarField.value;
+            const msg = msgField.value.trim();
+
+            if (!name || !msg) {
+                showCustomToast("내용을 비우지 말고 입력해 주세요!", "error");
+                return;
+            }
+
+            const now = new Date();
+            const pad = (n) => String(n).padStart(2, '0');
+            const formattedDate = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+            const newEntry = {
+                id: Date.now(),
+                name,
+                color,
+                avatar,
+                msg,
+                date: formattedDate,
+                likes: 0
+            };
+
+            guestbookItems.push(newEntry);
+            saveGuestbookToStorage();
+            renderGuestbook();
+
+            nameField.value = '';
+            msgField.value = '';
+
+            showCustomToast("상큼 비타민 포스트잇 메모가 벽면에 꼭 맞춤하게 부착되었습니다!");
+        }
+
+        function likeMessage(id) {
+            const item = guestbookItems.find(x => x.id === id);
+            if (item) {
+                item.likes += 1;
+                saveGuestbookToStorage();
+                renderGuestbook();
+                showCustomToast("선생님을 위한 달콤 공감이 전송되었습니다! 💚");
+            }
+        }
+
+        function deleteMessage(id) {
+            guestbookItems = guestbookItems.filter(x => x.id !== id);
+            saveGuestbookToStorage();
+            renderGuestbook();
+            showCustomToast("포스트잇 스티커를 무사히 떼어냈습니다.", "warning");
+        }
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        /* ---------------------------------------------------- */
+        /* 8. LifeCycle / Initializer Loading Hook              */
+        /* ---------------------------------------------------- */
+        window.onload = function() {
+            // Start Canvas Animation
+            initParticles();
+            animate();
+
+            // Load Guestbook
+            loadGuestbook();
+        }
+    </script>
+</body>
+</html>
